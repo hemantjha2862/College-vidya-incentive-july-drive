@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV Incentive Pro — College Vidya</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+/* ─── RESET & BASE ─────────────────────────────────────── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --royal:#2563EB;
+  --deep:#0F4CFF;
+  --sky:#3B82F6;
+  --pale:#EFF6FF;
+  --ultra:#F8FBFF;
+  --white:#FFFFFF;
+  --gold:#F59E0B;
+  --emerald:#10B981;
+  --rose:#EF4444;
+  --slate-50:#F8FAFC;
+  --slate-100:#F1F5F9;
+  --slate-200:#E2E8F0;
+  --slate-400:#94A3B8;
+  --slate-500:#64748B;
+  --slate-600:#475569;
+  --slate-700:#334155;
+  --slate-800:#1E293B;
+  --slate-900:#0F172A;
+  --s-sm:0 1px 3px rgba(37,99,235,.07),0 1px 2px rgba(37,99,235,.05);
+  --s-md:0 4px 20px rgba(37,99,235,.09),0 2px 8px rgba(37,99,235,.06);
+  --s-lg:0 10px 40px rgba(37,99,235,.13),0 4px 16px rgba(37,99,235,.08);
+  --s-xl:0 20px 64px rgba(37,99,235,.18),0 8px 24px rgba(37,99,235,.1);
+  --r-sm:12px; --r-md:16px; --r-lg:20px; --r-xl:24px;
+}
+
+body {
+  font-family:'Inter',sans-serif;
+  background:var(--ultra);
+  min-height:100vh;
+  color:var(--slate-800);
+  transition:background .3s,color .3s;
+}
+
+/* ── DARK MODE ── */
+body.dark {
+  --ultra:#080F1E;
+  --pale:#0D1A35;
+  --white:#0F1C38;
+  --slate-50:#0A1228;
+  --slate-100:#0D1830;
+  --slate-200:#1A2D50;
+  --slate-400:#4D6B9A;
+  --slate-500:#6B8CC4;
+  --slate-600:#8FAEE0;
+  --slate-700:#B8CEED;
+  --slate-800:#D4E4F7;
+  --slate-900:#EEF4FC;
+  background:var(--ultra);
+  color:var(--slate-800);
+}
+body.dark .navbar { background:rgba(8,15,30,.96); border-color:rgba(37,99,235,.2); }
+body.dark .card { background:var(--white); border-color:rgba(37,99,235,.18); }
+body.dark input[type="number"] { background:#0A1228; border-color:rgba(37,99,235,.3); color:var(--slate-800); }
+body.dark input[type="number"]:focus { background:#0D1A35; border-color:var(--royal); }
+body.dark .stat-card { background:var(--white); }
+body.dark .week-card { background:var(--white); border-color:rgba(37,99,235,.2); }
+body.dark .week-card.on { background:rgba(37,99,235,.12); border-color:var(--royal); }
+body.dark .slab-pill { background:rgba(37,99,235,.15); border-color:rgba(37,99,235,.3); }
+body.dark .history-row:hover td { background:rgba(37,99,235,.08); }
+body.dark .footer-bar { background:var(--white); border-color:rgba(37,99,235,.2); }
+
+/* ─── NAVBAR ───────────────────────────────────────────── */
+.navbar {
+  position:sticky; top:0; z-index:200;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(37,99,235,.1);
+  padding:0 28px; height:68px;
+  display:flex; align-items:center; justify-content:space-between;
+  box-shadow:0 2px 24px rgba(37,99,235,.07);
+}
+.nb-brand { display:flex; align-items:center; gap:14px; }
+.nb-logo {
+  width:44px; height:44px; border-radius:13px;
+  background:linear-gradient(135deg,var(--deep),var(--royal));
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Poppins',sans-serif; font-weight:900; color:#fff;
+  font-size:16px; letter-spacing:-.5px;
+  box-shadow:0 4px 14px rgba(37,99,235,.4);
+}
+.nb-text .t1 { font-family:'Poppins',sans-serif; font-size:18px; font-weight:700; color:var(--deep); line-height:1.1; }
+.nb-text .t2 { font-size:11px; color:var(--slate-400); font-weight:400; letter-spacing:.3px; }
+.nb-right { display:flex; align-items:center; gap:10px; }
+.nb-badge {
+  background:linear-gradient(135deg,var(--deep),var(--royal));
+  color:#fff; padding:5px 14px; border-radius:20px;
+  font-size:11px; font-weight:600; letter-spacing:.4px;
+}
+.icon-btn {
+  width:38px; height:38px; border-radius:50%; border:1.5px solid var(--slate-200);
+  background:transparent; cursor:pointer; display:flex; align-items:center; justify-content:center;
+  color:var(--slate-500); font-size:14px; transition:all .2s;
+}
+.icon-btn:hover { background:var(--pale); border-color:var(--royal); color:var(--royal); }
+
+/* ─── LAYOUT ───────────────────────────────────────────── */
+.wrap { max-width:1300px; margin:0 auto; padding:32px 20px 80px; }
+.page-hero { text-align:center; margin-bottom:32px; }
+.page-hero h1 { font-family:'Poppins',sans-serif; font-size:30px; font-weight:800; color:var(--slate-900); letter-spacing:-.5px; }
+.page-hero h1 span { color:var(--royal); }
+.page-hero p { font-size:14px; color:var(--slate-400); margin-top:5px; }
+
+/* ─── STAT STRIP ───────────────────────────────────────── */
+.stat-strip { display:grid; grid-template-columns:repeat(6,1fr); gap:14px; margin-bottom:28px; }
+@media(max-width:1024px){ .stat-strip{ grid-template-columns:repeat(3,1fr); } }
+@media(max-width:600px){ .stat-strip{ grid-template-columns:repeat(2,1fr); } }
+
+.stat-card {
+  background:var(--white);
+  border:1px solid rgba(37,99,235,.09);
+  border-radius:var(--r-lg);
+  padding:18px 16px;
+  box-shadow:var(--s-sm);
+  position:relative; overflow:hidden;
+  transition:transform .2s, box-shadow .2s;
+}
+.stat-card::after {
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--deep),var(--sky));
+}
+.stat-card:hover { transform:translateY(-2px); box-shadow:var(--s-md); }
+.sc-icon { width:34px;height:34px;border-radius:9px;background:var(--pale);display:flex;align-items:center;justify-content:center;color:var(--royal);font-size:13px;margin-bottom:10px; }
+.sc-lbl { font-size:10px;font-weight:600;color:var(--slate-400);letter-spacing:.8px;text-transform:uppercase; }
+.sc-val { font-family:'Poppins',sans-serif;font-size:17px;font-weight:700;color:var(--slate-900);margin-top:2px; }
+.sc-val.accent { color:var(--royal); }
+
+/* ─── MAIN GRID ────────────────────────────────────────── */
+.main-grid { display:grid; grid-template-columns:1fr 360px; gap:24px; }
+@media(max-width:1024px){ .main-grid{ grid-template-columns:1fr; } }
+
+/* ─── CARD ─────────────────────────────────────────────── */
+.card {
+  background:var(--white);
+  border:1px solid rgba(37,99,235,.08);
+  border-radius:var(--r-xl);
+  padding:26px;
+  box-shadow:var(--s-md);
+  margin-bottom:22px;
+  transition:box-shadow .3s;
+}
+.card:hover { box-shadow:var(--s-lg); }
+.ch { display:flex;align-items:center;justify-content:space-between;margin-bottom:22px; }
+.ct { font-family:'Poppins',sans-serif;font-size:15px;font-weight:600;color:var(--slate-800);display:flex;align-items:center;gap:9px; }
+.ct i { color:var(--royal);font-size:14px; }
+.divider { height:1px;background:linear-gradient(90deg,rgba(37,99,235,.12),transparent);margin:20px 0; }
+
+/* ─── INPUT FIELDS ──────────────────────────────────────── */
+.field { margin-bottom:20px; }
+.field-lbl { font-size:11px;font-weight:600;color:var(--royal);letter-spacing:.8px;text-transform:uppercase;margin-bottom:7px; }
+.field-inp { position:relative; }
+.field-inp .prefix {
+  position:absolute;left:15px;top:50%;transform:translateY(-50%);
+  font-family:'Poppins',sans-serif;font-weight:700;font-size:17px;color:var(--royal);pointer-events:none;
+}
+input[type="number"] {
+  width:100%; padding:13px 16px 13px 36px;
+  border:1.5px solid var(--slate-200); border-radius:var(--r-md);
+  font-family:'Poppins',sans-serif;font-size:16px;font-weight:600;
+  color:var(--slate-800); background:var(--slate-50);
+  outline:none; transition:all .2s; -moz-appearance:textfield;
+}
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button { -webkit-appearance:none; }
+input[type="number"]:focus {
+  border-color:var(--royal); background:var(--white);
+  box-shadow:0 0 0 3px rgba(37,99,235,.1);
+}
+.field-hint { font-size:11px;color:var(--slate-400);margin-top:5px; }
+
+/* ─── ACHIEVEMENT DISPLAY ───────────────────────────────── */
+.ach-row {
+  display:flex; align-items:center; justify-content:space-between;
+  background:linear-gradient(135deg,var(--pale),#F0F8FF);
+  border:1px solid rgba(37,99,235,.15); border-radius:var(--r-md);
+  padding:16px 20px; margin-bottom:18px;
+}
+.ach-left .ach-lbl { font-size:11px;color:var(--slate-400);font-weight:500; }
+.ach-left .ach-val { font-family:'Poppins',sans-serif;font-size:28px;font-weight:800;color:var(--deep);line-height:1; }
+.ach-right .elig-tag {
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600;
+}
+.elig-yes { background:#D1FAE5;color:#065F46; }
+.elig-no  { background:#FEE2E2;color:#991B1B; }
+
+/* PROGRESS */
+.prog-wrap { margin-bottom:18px; }
+.prog-meta { display:flex;justify-content:space-between;font-size:11px;color:var(--slate-400);margin-bottom:5px; }
+.prog-track { height:10px;background:var(--slate-100);border-radius:10px;overflow:hidden; }
+.prog-fill {
+  height:100%;border-radius:10px;
+  background:linear-gradient(90deg,var(--deep),var(--sky));
+  transition:width .6s cubic-bezier(.4,0,.2,1);
+}
+
+/* ─── GAUGE ──────────────────────────────────────────────── */
+.gauge-outer { display:flex;justify-content:center;margin:4px 0 20px; }
+.gauge-svg { filter:drop-shadow(0 6px 18px rgba(37,99,235,.18)); }
+
+/* ─── SLAB PILL ─────────────────────────────────────────── */
+.slab-pill {
+  background:var(--pale);border:1px solid rgba(37,99,235,.18);
+  border-radius:var(--r-md);padding:14px 18px;
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:16px;
+}
+.sp-left .sp-range { font-size:10px;color:var(--slate-400);font-weight:500;text-transform:uppercase;letter-spacing:.5px; }
+.sp-left .sp-name  { font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;color:var(--slate-800); }
+.sp-pct { font-family:'Poppins',sans-serif;font-size:26px;font-weight:800;color:var(--royal); }
+
+/* MONTHLY RESULT */
+.monthly-result {
+  background:linear-gradient(135deg,var(--deep),var(--royal));
+  border-radius:var(--r-lg);padding:20px 22px;color:#fff;margin-top:16px;
+}
+.mr-lbl { font-size:10px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;opacity:.65; }
+.mr-amt { font-family:'Poppins',sans-serif;font-size:32px;font-weight:800;margin-top:4px; }
+
+/* SLAB TABLE */
+.slab-tbl { width:100%;border-collapse:collapse;margin-top:14px;font-size:12px; }
+.slab-tbl tr { transition:background .15s; }
+.slab-tbl td { padding:8px 12px;border-bottom:1px solid rgba(37,99,235,.06); }
+.slab-tbl td:first-child { color:var(--slate-500); }
+.slab-tbl td:last-child  { font-weight:600;color:var(--royal);text-align:right; }
+.slab-tbl tr.active td  { background:rgba(37,99,235,.06);font-weight:700; }
+.slab-tbl tr.active td:first-child { color:var(--royal); }
+
+/* ─── WEEK CARDS ─────────────────────────────────────────── */
+.weeks-grid { display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px; }
+@media(max-width:500px){ .weeks-grid{ grid-template-columns:1fr; } }
+
+.week-card {
+  border:1.5px solid var(--slate-200);
+  border-radius:var(--r-lg);padding:18px 16px;
+  cursor:pointer;transition:all .25s;
+  position:relative;overflow:hidden;
+  background:var(--white);
+}
+.week-card::before {
+  content:'';position:absolute;top:0;left:0;right:0;height:0;
+  background:linear-gradient(135deg,var(--deep),var(--royal));
+  transition:height .25s;
+}
+.week-card.on { border-color:var(--royal);background:rgba(37,99,235,.04); }
+.week-card.on::before { height:4px; }
+.week-card:hover { border-color:var(--royal);box-shadow:var(--s-sm); }
+
+.wk-top { display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px; }
+.wk-num { font-family:'Poppins',sans-serif;font-size:14px;font-weight:700;color:var(--slate-800); }
+.wk-dates { font-size:10px;color:var(--slate-400);margin-top:2px; }
+.wk-reward { font-family:'Poppins',sans-serif;font-size:22px;font-weight:800;color:var(--slate-300);transition:color .25s; }
+.week-card.on .wk-reward { color:var(--royal); }
+
+.wk-chk-row { display:flex;align-items:center;gap:8px;margin-top:4px; }
+.wk-chk-row input[type="checkbox"] { width:17px;height:17px;accent-color:var(--royal);cursor:pointer;flex-shrink:0; }
+.wk-chk-row label { font-size:12px;font-weight:500;color:var(--slate-500);cursor:pointer;line-height:1.3; }
+.week-card.on .wk-chk-row label { color:var(--royal);font-weight:600; }
+
+/* WEEKLY TOTAL */
+.weekly-total {
+  display:flex;align-items:center;justify-content:space-between;
+  background:linear-gradient(135deg,#EFF6FF,#F0F8FF);
+  border:1px solid rgba(37,99,235,.2);
+  border-radius:var(--r-md);padding:18px 20px;margin-top:18px;
+}
+.wt-left .wt-lbl { font-size:12px;font-weight:500;color:var(--slate-500); }
+.wt-left .wt-sub { font-size:11px;color:var(--slate-400);margin-top:2px; }
+.wt-val { font-family:'Poppins',sans-serif;font-size:26px;font-weight:800;color:var(--royal); }
+
+/* ─── CHARTS ─────────────────────────────────────────────── */
+.charts-grid { display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:22px; }
+@media(max-width:700px){ .charts-grid{ grid-template-columns:1fr; } }
+.chart-card { background:var(--white);border:1px solid rgba(37,99,235,.08);border-radius:var(--r-xl);padding:22px;box-shadow:var(--s-sm); }
+.chart-title { font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;color:var(--slate-700);margin-bottom:16px;display:flex;align-items:center;gap:7px; }
+.chart-title i { color:var(--royal); }
+
+/* ─── ACTIONS ────────────────────────────────────────────── */
+.action-row { display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px; }
+.btn {
+  padding:10px 20px;border-radius:var(--r-sm);border:none;
+  font-family:'Inter',sans-serif;font-size:13px;font-weight:600;
+  cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:all .2s;
+}
+.btn-primary { background:linear-gradient(135deg,var(--deep),var(--royal));color:#fff;box-shadow:0 4px 14px rgba(37,99,235,.35); }
+.btn-primary:hover { transform:translateY(-1px);box-shadow:0 6px 20px rgba(37,99,235,.45); }
+.btn-ghost { background:var(--white);color:var(--royal);border:1.5px solid rgba(37,99,235,.25); }
+.btn-ghost:hover { background:var(--pale);border-color:var(--royal); }
+.btn-danger { background:#FEF2F2;color:#DC2626;border:1.5px solid #FECACA; }
+.btn-danger:hover { background:#FEE2E2; }
+
+/* ─── SIDEBAR / SUMMARY ──────────────────────────────────── */
+.grand-card {
+  background:linear-gradient(145deg,var(--deep),var(--royal),#1D4ED8);
+  border-radius:var(--r-xl);padding:28px;color:#fff;margin-bottom:20px;
+  text-align:center;position:relative;overflow:hidden;
+  box-shadow:var(--s-xl);
+}
+.grand-card::before { content:'';position:absolute;top:-50px;right:-50px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.07); }
+.grand-card::after  { content:'';position:absolute;bottom:-40px;left:-40px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.05); }
+.gc-eyebrow { font-size:10px;letter-spacing:1.8px;text-transform:uppercase;opacity:.6;font-weight:500; }
+.gc-amount  { font-family:'Poppins',sans-serif;font-size:46px;font-weight:900;letter-spacing:-1px;margin-top:6px;position:relative;z-index:1; }
+.gc-sub     { font-size:12px;opacity:.55;margin-top:8px; }
+
+.sum-rows { display:flex;flex-direction:column;gap:11px;margin-bottom:20px; }
+.sum-row {
+  background:var(--white);border:1px solid rgba(37,99,235,.09);
+  border-radius:var(--r-md);padding:13px 16px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:border-color .2s,box-shadow .2s;
+}
+.sum-row:hover { border-color:rgba(37,99,235,.3);box-shadow:var(--s-sm); }
+.sr-left { display:flex;align-items:center;gap:10px; }
+.sr-ico { width:30px;height:30px;border-radius:8px;background:var(--pale);display:flex;align-items:center;justify-content:center;color:var(--royal);font-size:12px; }
+.sr-name { font-size:12px;font-weight:500;color:var(--slate-500); }
+.sr-val  { font-family:'Poppins',sans-serif;font-size:14px;font-weight:700;color:var(--slate-800); }
+.sr-val.blue { color:var(--royal); }
+
+/* ─── HISTORY ────────────────────────────────────────────── */
+.hist-tbl { width:100%;border-collapse:collapse;font-size:12px; }
+.hist-tbl th { text-align:left;padding:9px 12px;font-size:10px;font-weight:600;color:var(--slate-400);letter-spacing:.6px;text-transform:uppercase;border-bottom:1px solid var(--slate-200); }
+.hist-tbl td { padding:11px 12px;border-bottom:1px solid rgba(37,99,235,.05);color:var(--slate-600); }
+.history-row:hover td { background:rgba(37,99,235,.03); }
+.history-row td:last-child { font-family:'Poppins',sans-serif;font-weight:700;color:var(--royal); }
+.hist-empty { text-align:center;padding:32px;color:var(--slate-400);font-size:13px; }
+.hist-empty i { font-size:28px;display:block;margin-bottom:10px;opacity:.4; }
+
+/* ─── TOAST ──────────────────────────────────────────────── */
+.toast-zone { position:fixed;bottom:28px;right:28px;z-index:999;display:flex;flex-direction:column;gap:10px; }
+.toast {
+  background:var(--white);border-left:4px solid var(--royal);
+  border-radius:var(--r-md);padding:13px 18px;
+  box-shadow:var(--s-lg);font-size:13px;font-weight:500;
+  color:var(--slate-800);min-width:220px;
+  display:flex;align-items:center;gap:10px;
+  animation:toastIn .3s ease;
+}
+.toast.ok  { border-color:var(--emerald); }
+.toast.err { border-color:var(--rose); }
+.toast i { font-size:15px; }
+.toast.ok  i { color:var(--emerald); }
+.toast.err i { color:var(--rose); }
+@keyframes toastIn { from{transform:translateX(110%);opacity:0} to{transform:translateX(0);opacity:1} }
+
+/* ─── CONFETTI ───────────────────────────────────────────── */
+#confBox { position:fixed;inset:0;pointer-events:none;z-index:300; }
+.cp { position:absolute;animation:cpfall 3.5s ease-in forwards; }
+@keyframes cpfall { 0%{transform:translateY(-20px) rotate(0deg);opacity:1} 100%{transform:translateY(110vh) rotate(720deg);opacity:0} }
+
+/* ─── LOADER ─────────────────────────────────────────────── */
+#loader {
+  position:fixed;inset:0;background:rgba(248,251,255,.96);z-index:999;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+}
+.ld-ring { width:52px;height:52px;border:4px solid var(--pale);border-top-color:var(--royal);border-radius:50%;animation:spin .75s linear infinite; }
+.ld-txt  { font-family:'Poppins',sans-serif;font-size:15px;font-weight:600;color:var(--royal); }
+@keyframes spin { to{ transform:rotate(360deg); } }
+
+/* ─── FOOTER ─────────────────────────────────────────────── */
+.footer-bar {
+  background:var(--white);
+  border-top:1px solid rgba(37,99,235,.1);
+  padding:28px 20px;
+  text-align:center;
+}
+.footer-brand {
+  font-family:'Poppins',sans-serif;font-size:15px;font-weight:700;color:var(--deep);
+  letter-spacing:.2px;
+}
+.footer-tagline {
+  font-size:12px;color:var(--slate-400);margin-top:4px;
+}
+.footer-divider {
+  width:60px;height:2px;
+  background:linear-gradient(90deg,var(--deep),var(--sky));
+  border-radius:2px;margin:14px auto;
+}
+.footer-credit {
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;
+  color:var(--slate-600);letter-spacing:.3px;
+}
+.footer-credit i { color:var(--royal);font-size:12px; }
+.footer-name {
+  font-weight:800;
+  background:linear-gradient(135deg,var(--deep),var(--royal));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+/* ─── WATERMARK ──────────────────────────────────────────── */
+.watermark {
+  position:fixed;bottom:16px;left:50%;transform:translateX(-50%);
+  font-family:'Poppins',sans-serif;font-size:11px;font-weight:700;
+  color:rgba(37,99,235,.14);letter-spacing:2.5px;text-transform:uppercase;
+  pointer-events:none;z-index:9999;white-space:nowrap;user-select:none;
+}
+
+@media(max-width:600px){
+  .page-hero h1 { font-size:22px; }
+  .gc-amount { font-size:34px; }
+  .action-row { gap:8px; }
+  .btn { padding:9px 14px;font-size:12px; }
+  .wrap { padding:20px 14px 80px; }
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="ld-ring"></div>
+  <div class="ld-txt">Loading CV Incentive Pro…</div>
+</div>
+
+<!-- CONFETTI -->
+<div id="confBox"></div>
+
+<!-- TOASTS -->
+<div class="toast-zone" id="toastZone"></div>
+
+<!-- WATERMARK -->
+<div class="watermark">Made by HEMANT JHA</div>
+
+<!-- NAV -->
+<nav class="navbar">
+  <div class="nb-brand">
+    <div class="nb-logo">CV</div>
+    <div class="nb-text">
+      <div class="t1">CV Incentive Pro</div>
+      <div class="t2">College Vidya — CDA Incentive Calculator</div>
+    </div>
+  </div>
+  <div class="nb-right">
+    <span class="nb-badge"><i class="fas fa-shield-halved" style="margin-right:5px;"></i>CDA · Sr CDA · Principal CDA</span>
+    <button class="icon-btn" onclick="toggleDark()" title="Toggle dark mode" id="dkBtn"><i class="fas fa-moon"></i></button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="page-hero">
+    <h1>Monthly &amp; Weekly <span>Incentive Calculator</span></h1>
+    <p>Enter your target &amp; revenue — incentive calculates instantly. Eligibility starts at 90% achievement.</p>
+  </div>
+
+  <!-- STAT STRIP -->
+  <div class="stat-strip">
+    <div class="stat-card">
+      <div class="sc-icon"><i class="fas fa-bullseye"></i></div>
+      <div class="sc-lbl">Monthly Target</div>
+      <div class="sc-val accent" id="sTarget">₹0</div>
+    </div>
+    <div class="stat-card">
+      <div class="sc-icon"><i class="fas fa-rupee-sign"></i></div>
+      <div class="sc-lbl">Revenue Achieved</div>
+      <div class="sc-val accent" id="sRevenue">₹0</div>
+    </div>
+    <div class="stat-card">
+      <div class="sc-icon"><i class="fas fa-percent"></i></div>
+      <div class="sc-lbl">Achievement %</div>
+      <div class="sc-val accent" id="sAch">0%</div>
+    </div>
+    <div class="stat-card">
+      <div class="sc-icon"><i class="fas fa-calendar-alt"></i></div>
+      <div class="sc-lbl">Monthly Incentive</div>
+      <div class="sc-val accent" id="sMonthly">₹0</div>
+    </div>
+    <div class="stat-card">
+      <div class="sc-icon"><i class="fas fa-calendar-week"></i></div>
+      <div class="sc-lbl">Weekly Incentive</div>
+      <div class="sc-val accent" id="sWeekly">₹0</div>
+    </div>
+    <div class="stat-card">
+      <div class="sc-icon"><i class="fas fa-trophy"></i></div>
+      <div class="sc-lbl">Grand Total</div>
+      <div class="sc-val accent" id="sGrand">₹0</div>
+    </div>
+  </div>
+
+  <!-- MAIN GRID -->
+  <div class="main-grid">
+
+    <!-- ── LEFT ── -->
+    <div>
+
+      <!-- MONTHLY CALCULATOR -->
+      <div class="card">
+        <div class="ch">
+          <div class="ct"><i class="fas fa-calculator"></i> Monthly Incentive Calculator</div>
+          <span class="elig-tag elig-no" id="eligTag"><i class="fas fa-times-circle"></i> Not Eligible</span>
+        </div>
+
+        <!-- INPUTS -->
+        <div class="field">
+          <div class="field-lbl">Monthly Target (₹)</div>
+          <div class="field-inp">
+            <span class="prefix">₹</span>
+            <input type="number" id="inTarget" placeholder="e.g. 1000000" min="0" oninput="calc()">
+          </div>
+          <div class="field-hint">Enter your monthly revenue target assigned by College Vidya</div>
+        </div>
+
+        <div class="field">
+          <div class="field-lbl">Revenue Achieved / Total Collection (₹)</div>
+          <div class="field-inp">
+            <span class="prefix">₹</span>
+            <input type="number" id="inRevenue" placeholder="e.g. 1450000" min="0" oninput="calc()">
+          </div>
+          <div class="field-hint">Enter actual revenue collected this month</div>
+        </div>
+
+        <!-- ACHIEVEMENT DISPLAY -->
+        <div class="ach-row">
+          <div class="ach-left">
+            <div class="ach-lbl">Achievement Percentage</div>
+            <div class="ach-val" id="achPctDisplay">0%</div>
+          </div>
+          <div class="ach-right">
+            <span class="elig-tag" id="eligTag2"><i class="fas fa-times-circle"></i> Not Eligible</span>
+          </div>
+        </div>
+
+        <!-- PROGRESS BAR -->
+        <div class="prog-wrap">
+          <div class="prog-meta">
+            <span>Progress to Target</span>
+            <span id="progLabel">0%</span>
+          </div>
+          <div class="prog-track"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+        </div>
+
+        <!-- GAUGE -->
+        <div class="gauge-outer">
+          <svg class="gauge-svg" width="200" height="120" viewBox="0 0 200 120">
+            <defs>
+              <linearGradient id="gg" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#0F4CFF"/>
+                <stop offset="100%" stop-color="#60A5FA"/>
+              </linearGradient>
+            </defs>
+            <path d="M24,104 A76,76 0 0,1 176,104" fill="none" stroke="#E2E8F0" stroke-width="14" stroke-linecap="round"/>
+            <path id="gaugePath" d="M24,104 A76,76 0 0,1 176,104" fill="none" stroke="url(#gg)" stroke-width="14" stroke-linecap="round"
+              stroke-dasharray="239" stroke-dashoffset="239" style="transition:stroke-dashoffset .7s cubic-bezier(.4,0,.2,1)"/>
+            <text x="100" y="92" text-anchor="middle" font-family="Poppins,sans-serif" font-size="24" font-weight="800" fill="#2563EB" id="gaugeText">0%</text>
+            <text x="100" y="112" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#94A3B8">Achievement</text>
+            <text x="24" y="118" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#94A3B8">0%</text>
+            <text x="176" y="118" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#94A3B8">300%</text>
+          </svg>
+        </div>
+
+        <!-- SLAB PILL -->
+        <div class="slab-pill">
+          <div class="sp-left">
+            <div class="sp-range" id="slabRange">Incentive Slab</div>
+            <div class="sp-name" id="slabName">No slab active</div>
+          </div>
+          <div class="sp-pct" id="slabPct">—</div>
+        </div>
+
+        <!-- MONTHLY RESULT -->
+        <div class="monthly-result">
+          <div class="mr-lbl">Monthly Incentive</div>
+          <div class="mr-amt" id="monthlyResult">₹0</div>
+        </div>
+
+        <!-- SLAB REF TABLE -->
+        <div class="divider"></div>
+        <div style="font-size:11px;font-weight:600;color:var(--slate-400);letter-spacing:.6px;text-transform:uppercase;margin-bottom:8px;">Slab Reference</div>
+        <table class="slab-tbl" id="slabTbl">
+          <tr data-i="0"><td>90 – 99%</td><td>1% of Collection</td></tr>
+          <tr data-i="1"><td>100 – 110%</td><td>1.5% of Collection</td></tr>
+          <tr data-i="2"><td>111 – 120%</td><td>2% of Collection</td></tr>
+          <tr data-i="3"><td>121 – 150%</td><td>2.5% of Collection</td></tr>
+          <tr data-i="4"><td>151 – 200%</td><td>3% of Collection</td></tr>
+          <tr data-i="5"><td>Above 200%</td><td>4% of Collection</td></tr>
+        </table>
+      </div>
+
+      <!-- WEEKLY INCENTIVE -->
+      <div class="card">
+        <div class="ch">
+          <div class="ct"><i class="fas fa-calendar-check"></i> Weekly Spot Incentive</div>
+          <span style="font-size:11px;color:var(--slate-400);">Potential: <b style="color:var(--royal)">₹9,000</b></span>
+        </div>
+        <div style="font-size:12px;color:var(--slate-500);margin-bottom:16px;display:flex;align-items:center;gap:7px;">
+          <i class="fas fa-info-circle" style="color:var(--royal);"></i>
+          Tick the weeks you are eligible for. Incentive adds up automatically.
+        </div>
+        <div class="weeks-grid">
+
+          <div class="week-card" id="wc1" onclick="toggleWeek(1)">
+            <div class="wk-top">
+              <div><div class="wk-num">Week 1</div><div class="wk-dates">Days 1 – 7 · 3 Admissions</div></div>
+              <div class="wk-reward">₹2,000</div>
+            </div>
+            <div class="wk-chk-row">
+              <input type="checkbox" id="wk1" onclick="event.stopPropagation();toggleWeek(1)">
+              <label for="wk1">Eligible for Week 1 Incentive</label>
+            </div>
+          </div>
+
+          <div class="week-card" id="wc2" onclick="toggleWeek(2)">
+            <div class="wk-top">
+              <div><div class="wk-num">Week 2</div><div class="wk-dates">Days 8 – 14 · 3 Admissions</div></div>
+              <div class="wk-reward">₹2,000</div>
+            </div>
+            <div class="wk-chk-row">
+              <input type="checkbox" id="wk2" onclick="event.stopPropagation();toggleWeek(2)">
+              <label for="wk2">Eligible for Week 2 Incentive</label>
+            </div>
+          </div>
+
+          <div class="week-card" id="wc3" onclick="toggleWeek(3)">
+            <div class="wk-top">
+              <div><div class="wk-num">Week 3</div><div class="wk-dates">Days 15 – 21 · 3 Admissions</div></div>
+              <div class="wk-reward">₹2,000</div>
+            </div>
+            <div class="wk-chk-row">
+              <input type="checkbox" id="wk3" onclick="event.stopPropagation();toggleWeek(3)">
+              <label for="wk3">Eligible for Week 3 Incentive</label>
+            </div>
+          </div>
+
+          <div class="week-card" id="wc4" onclick="toggleWeek(4)">
+            <div class="wk-top">
+              <div><div class="wk-num">Week 4</div><div class="wk-dates">Days 22 – 31 · 4 Admissions</div></div>
+              <div class="wk-reward">₹3,000</div>
+            </div>
+            <div class="wk-chk-row">
+              <input type="checkbox" id="wk4" onclick="event.stopPropagation();toggleWeek(4)">
+              <label for="wk4">Eligible for Week 4 Incentive</label>
+            </div>
+          </div>
+
+        </div>
+        <div class="weekly-total">
+          <div class="wt-left">
+            <div class="wt-lbl">Weekly Incentive Total</div>
+            <div class="wt-sub" id="wkSubLabel">0 of 4 weeks eligible</div>
+          </div>
+          <div class="wt-val" id="weeklyResult">₹0</div>
+        </div>
+      </div>
+
+      <!-- CHARTS -->
+      <div class="charts-grid">
+        <div class="chart-card">
+          <div class="chart-title"><i class="fas fa-chart-pie"></i> Achievement Breakdown</div>
+          <canvas id="donutCv" height="190"></canvas>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title"><i class="fas fa-chart-bar"></i> Weekly Status</div>
+          <canvas id="barCv" height="190"></canvas>
+        </div>
+      </div>
+
+      <!-- ACTION BUTTONS -->
+      <div class="action-row">
+        <button class="btn btn-primary" onclick="saveCalc()"><i class="fas fa-floppy-disk"></i> Save</button>
+        <button class="btn btn-ghost" onclick="exportPDF()"><i class="fas fa-file-pdf"></i> PDF</button>
+        <button class="btn btn-ghost" onclick="exportExcel()"><i class="fas fa-file-excel"></i> Excel</button>
+        <button class="btn btn-ghost" onclick="copySummary()"><i class="fas fa-copy"></i> Copy</button>
+        <button class="btn btn-ghost" onclick="window.print()"><i class="fas fa-print"></i> Print</button>
+        <button class="btn btn-danger" onclick="resetAll()"><i class="fas fa-rotate-left"></i> Reset</button>
+      </div>
+
+      <!-- HISTORY -->
+      <div class="card">
+        <div class="ch">
+          <div class="ct"><i class="fas fa-clock-rotate-left"></i> Calculation History</div>
+          <button class="btn btn-danger" style="padding:7px 13px;font-size:12px;" onclick="clearHist()"><i class="fas fa-trash"></i> Clear</button>
+        </div>
+        <div id="histWrap">
+          <table class="hist-tbl">
+            <thead><tr><th>Date</th><th>Target</th><th>Revenue</th><th>Ach%</th><th>Monthly</th><th>Weekly</th><th>Grand Total</th></tr></thead>
+            <tbody id="histBody"></tbody>
+          </table>
+          <div class="hist-empty" id="histEmpty"><i class="fas fa-inbox"></i>No saved calculations yet.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SIDEBAR ── -->
+    <div>
+      <!-- GRAND TOTAL CARD -->
+      <div class="grand-card">
+        <div class="gc-eyebrow">Grand Total Incentive</div>
+        <div class="gc-amount" id="grandTotal">₹0</div>
+        <div class="gc-sub">Monthly Incentive + Weekly Incentive</div>
+      </div>
+
+      <!-- SUMMARY ROWS -->
+      <div class="sum-rows">
+        <div class="sum-row">
+          <div class="sr-left"><div class="sr-ico"><i class="fas fa-bullseye"></i></div><div class="sr-name">Monthly Target</div></div>
+          <div class="sr-val" id="sumTarget">₹0</div>
+        </div>
+        <div class="sum-row">
+          <div class="sr-left"><div class="sr-ico"><i class="fas fa-rupee-sign"></i></div><div class="sr-name">Revenue Achieved</div></div>
+          <div class="sr-val" id="sumRevenue">₹0</div>
+        </div>
+        <div class="sum-row">
+          <div class="sr-left"><div class="sr-ico"><i class="fas fa-percent"></i></div><div class="sr-name">Achievement %</div></div>
+          <div class="sr-val" id="sumAch">0%</div>
+        </div>
+        <div class="sum-row">
+          <div class="sr-left"><div class="sr-ico"><i class="fas fa-layer-group"></i></div><div class="sr-name">Incentive Slab</div></div>
+          <div class="sr-val" id="sumSlab">—</div>
+        </div>
+        <div class="sum-row">
+          <div class="sr-left"><div class="sr-ico"><i class="fas fa-percent"></i></div><div class="sr-name">Incentive %</div></div>
+          <div class="sr-val" id="sumSlabPct">—</div>
+        </div>
+        <div class="sum-row">
+          <div class="sr-left"><div class="sr-ico"><i class="fas fa-calendar-alt"></i></div><div class="sr-name">Monthly Incentive</div></div>
+          <div class="sr-val blue" id="sumMonthly">₹0</div>
+        </div>
+        <div class="sum-row">
+          <div class="sr-left"><div class="sr-ico"><i class="fas fa-calendar-week"></i></div><div class="sr-name">Weekly Incentive</div></div>
+          <div class="sr-val blue" id="sumWeekly">₹0</div>
+        </div>
+      </div>
+
+      <!-- CALCULATION DETAIL -->
+      <div class="card" style="margin-bottom:0;">
+        <div class="ct" style="margin-bottom:14px;"><i class="fas fa-receipt"></i> Calculation Detail</div>
+        <div id="calcDetail" style="font-size:13px;color:var(--slate-500);line-height:1.9;">
+          Enter target and revenue to see calculation breakdown.
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /main-grid -->
+</div><!-- /wrap -->
+
+<!-- FOOTER -->
+<div class="footer-bar">
+  <div class="footer-brand">CV Incentive Pro</div>
+  <div class="footer-tagline">Monthly &amp; Weekly Incentive Calculator for College Vidya Counselors</div>
+  <div class="footer-divider"></div>
+  <div class="footer-credit">
+    <i class="fas fa-pen-nib"></i>
+    Crafted by <span class="footer-name">&nbsp;HEMANT JHA</span>
+  </div>
+</div>
+
+<script>
+// ── STATE ──────────────────────────────────────────────────
+let mInc = 0, wInc = 0, achPct = 0, rev = 0, slabPctVal = 0;
+let confettiDone = false;
+let donut, bar;
+const WK_REWARDS = [2000, 2000, 2000, 3000];
+
+// ── INIT ───────────────────────────────────────────────────
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').style.display = 'none';
+    initCharts();
+    loadHist();
+  }, 700);
+});
+
+// ── DARK MODE ──────────────────────────────────────────────
+function toggleDark() {
+  document.body.classList.toggle('dark');
+  document.getElementById('dkBtn').innerHTML =
+    document.body.classList.contains('dark')
+      ? '<i class="fas fa-sun"></i>'
+      : '<i class="fas fa-moon"></i>';
+}
+
+// ── SLAB ───────────────────────────────────────────────────
+function getSlab(p) {
+  if (p < 90)   return { pct:0,     name:'Not Eligible',  range:'Below 90%',   idx:-1 };
+  if (p <= 99)  return { pct:.01,   name:'1% Slab',       range:'90 – 99%',    idx:0  };
+  if (p <= 110) return { pct:.015,  name:'1.5% Slab',     range:'100 – 110%',  idx:1  };
+  if (p <= 120) return { pct:.02,   name:'2% Slab',       range:'111 – 120%',  idx:2  };
+  if (p <= 150) return { pct:.025,  name:'2.5% Slab',     range:'121 – 150%',  idx:3  };
+  if (p <= 200) return { pct:.03,   name:'3% Slab',       range:'151 – 200%',  idx:4  };
+  return               { pct:.04,   name:'4% Slab',       range:'Above 200%',  idx:5  };
+}
+
+// ── MAIN CALC ──────────────────────────────────────────────
+function calc() {
+  const target = parseFloat(document.getElementById('inTarget').value) || 0;
+  rev = parseFloat(document.getElementById('inRevenue').value) || 0;
+  achPct = target > 0 ? (rev / target) * 100 : 0;
+  const slab = getSlab(achPct);
+  slabPctVal = slab.pct;
+  mInc = rev * slab.pct;
+
+  // Eligibility badges
+  const eligible = achPct >= 90;
+  ['eligTag','eligTag2'].forEach(id => {
+    const el = document.getElementById(id);
+    el.className = 'elig-tag ' + (eligible ? 'elig-yes' : 'elig-no');
+    el.innerHTML = eligible
+      ? '<i class="fas fa-check-circle"></i> Eligible'
+      : '<i class="fas fa-times-circle"></i> Not Eligible';
+  });
+
+  // Achievement display
+  const pctStr = achPct > 0 ? fmtN(achPct) + '%' : '0%';
+  document.getElementById('achPctDisplay').textContent = pctStr;
+
+  // Progress bar (cap at 300%)
+  const fill = Math.min(achPct / 3, 100);
+  document.getElementById('progFill').style.width = fill + '%';
+  document.getElementById('progLabel').textContent = pctStr;
+
+  // Gauge
+  const ratio = Math.min(achPct / 300, 1);
+  document.getElementById('gaugePath').style.strokeDashoffset = 239 - 239 * ratio;
+  document.getElementById('gaugeText').textContent = pctStr;
+
+  // Slab pill
+  document.getElementById('slabRange').textContent = slab.range;
+  document.getElementById('slabName').textContent = slab.name;
+  document.getElementById('slabPct').textContent = slab.pct > 0 ? (slab.pct*100) + '%' : '—';
+
+  // Highlight slab table
+  document.querySelectorAll('#slabTbl tr').forEach(r => r.classList.remove('active'));
+  if (slab.idx >= 0) {
+    const rows = document.querySelectorAll('#slabTbl tr');
+    if (rows[slab.idx]) rows[slab.idx].classList.add('active');
+  }
+
+  // Monthly result
+  document.getElementById('monthlyResult').textContent = inr(mInc);
+
+  // Stat strip
+  document.getElementById('sTarget').textContent  = inr(target);
+  document.getElementById('sRevenue').textContent = inr(rev);
+  document.getElementById('sAch').textContent     = pctStr;
+  document.getElementById('sMonthly').textContent = inr(mInc);
+
+  // Summary sidebar
+  document.getElementById('sumTarget').textContent  = inr(target);
+  document.getElementById('sumRevenue').textContent = inr(rev);
+  document.getElementById('sumAch').textContent     = pctStr;
+  document.getElementById('sumSlab').textContent    = slab.range !== 'Below 90%' ? slab.range : '—';
+  document.getElementById('sumSlabPct').textContent = slab.pct > 0 ? (slab.pct*100)+'%' : '—';
+  document.getElementById('sumMonthly').textContent = inr(mInc);
+
+  // Calc detail
+  let detail = '';
+  if (achPct >= 90) {
+    detail = `
+      <b>Target:</b> ${inr(target)}<br>
+      <b>Revenue:</b> ${inr(rev)}<br>
+      <b>Achievement:</b> (${inr(rev)} ÷ ${inr(target)}) × 100 = <b style="color:var(--royal)">${pctStr}</b><br>
+      <b>Slab:</b> ${slab.range}<br>
+      <b>Formula:</b> ${inr(rev)} × ${slab.pct*100}%<br>
+      <b>Monthly Incentive:</b> <span style="color:var(--royal);font-weight:700;">${inr(mInc)}</span>
+    `;
+  } else if (target > 0 || rev > 0) {
+    detail = `<span style="color:var(--rose);"><i class="fas fa-exclamation-circle"></i> Achievement is ${pctStr}. Must reach <b>90%</b> to be eligible.</span>`;
+  } else {
+    detail = 'Enter target and revenue to see calculation breakdown.';
+  }
+  document.getElementById('calcDetail').innerHTML = detail;
+
+  // Confetti
+  if (achPct >= 100 && !confettiDone) { confetti(); confettiDone = true; }
+  if (achPct < 100) confettiDone = false;
+
+  updateDonut(achPct);
+  updateGrand();
+}
+
+// ── WEEKLY ─────────────────────────────────────────────────
+function toggleWeek(n) {
+  const chk = document.getElementById('wk' + n);
+  const card = document.getElementById('wc' + n);
+  // If card was clicked (not checkbox directly), toggle
+  if (event.target !== chk) chk.checked = !chk.checked;
+  card.classList.toggle('on', chk.checked);
+  calcWeekly();
+}
+
+function calcWeekly() {
+  wInc = 0;
+  let eligCount = 0;
+  for (let i = 1; i <= 4; i++) {
+    if (document.getElementById('wk'+i).checked) {
+      wInc += WK_REWARDS[i-1];
+      eligCount++;
+    }
+  }
+  document.getElementById('weeklyResult').textContent = inr(wInc);
+  document.getElementById('wkSubLabel').textContent = eligCount + ' of 4 weeks eligible';
+  document.getElementById('sWeekly').textContent = inr(wInc);
+  document.getElementById('sumWeekly').textContent = inr(wInc);
+  updateBarChart();
+  updateGrand();
+}
+
+// ── GRAND TOTAL ────────────────────────────────────────────
+function updateGrand() {
+  const g = mInc + wInc;
+  document.getElementById('grandTotal').textContent = inr(g);
+  document.getElementById('sGrand').textContent = inr(g);
+}
+
+// ── CHARTS ─────────────────────────────────────────────────
+function initCharts() {
+  const dc = document.getElementById('donutCv').getContext('2d');
+  donut = new Chart(dc, {
+    type:'doughnut',
+    data:{ labels:['Achieved','Remaining'],
+           datasets:[{data:[0,100],backgroundColor:['#2563EB','#EFF6FF'],borderWidth:0,hoverOffset:5}] },
+    options:{ cutout:'74%', plugins:{ legend:{position:'bottom',labels:{font:{family:'Inter',size:11},padding:14}} }, animation:{duration:600} }
+  });
+
+  const bc = document.getElementById('barCv').getContext('2d');
+  bar = new Chart(bc, {
+    type:'bar',
+    data:{ labels:['W1','W2','W3','W4'],
+           datasets:[{label:'₹',data:[0,0,0,0],backgroundColor:['#0F4CFF','#2563EB','#3B82F6','#60A5FA'],borderRadius:10,borderSkipped:false}] },
+    options:{
+      plugins:{legend:{display:false}},
+      scales:{
+        y:{beginAtZero:true,max:3500,ticks:{font:{family:'Inter',size:10},callback:v=>'₹'+v.toLocaleString('en-IN')},grid:{color:'rgba(37,99,235,.06)'}},
+        x:{ticks:{font:{family:'Inter',size:11}},grid:{display:false}}
+      },
+      animation:{duration:400}
+    }
+  });
+}
+
+function updateDonut(p) {
+  if (!donut) return;
+  const v = Math.min(p, 100);
+  donut.data.datasets[0].data = [v, Math.max(0, 100-v)];
+  donut.update();
+}
+
+function updateBarChart() {
+  if (!bar) return;
+  bar.data.datasets[0].data = [1,2,3,4].map(i =>
+    document.getElementById('wk'+i).checked ? WK_REWARDS[i-1] : 0
+  );
+  bar.update();
+}
+
+// ── FORMAT ─────────────────────────────────────────────────
+function inr(n) { return n ? '₹' + Math.round(n).toLocaleString('en-IN') : '₹0'; }
+function fmtN(n) { const r = parseFloat(n); return Number.isInteger(r) ? r.toString() : r.toFixed(2).replace(/\.?0+$/,''); }
+
+// ── CONFETTI ────────────────────────────────────────────────
+function confetti() {
+  const box = document.getElementById('confBox');
+  const cols = ['#2563EB','#0F4CFF','#F59E0B','#10B981','#EF4444','#8B5CF6','#60A5FA'];
+  for (let i = 0; i < 90; i++) {
+    const el = document.createElement('div');
+    el.className = 'cp';
+    const w = 6 + Math.random()*9, h = 6 + Math.random()*9;
+    el.style.cssText = `left:${Math.random()*100}%;top:${-10-Math.random()*20}px;width:${w}px;height:${h}px;background:${cols[Math.floor(Math.random()*cols.length)]};border-radius:${Math.random()>.5?'50%':'3px'};animation-delay:${Math.random()*1.5}s;animation-duration:${2.5+Math.random()*2}s;`;
+    box.appendChild(el);
+    setTimeout(() => el.remove(), 5500);
+  }
+  toast('🎉 Achievement ≥ 100%! Keep crushing it!', 'ok');
+}
+
+// ── TOAST ───────────────────────────────────────────────────
+function toast(msg, type='info') {
+  const zone = document.getElementById('toastZone');
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  const ico = { info:'fa-bell', ok:'fa-check-circle', err:'fa-times-circle' };
+  t.innerHTML = `<i class="fas ${ico[type]||'fa-bell'}"></i>${msg}`;
+  zone.appendChild(t);
+  setTimeout(() => t.remove(), 4000);
+}
+
+// ── SAVE / HISTORY ──────────────────────────────────────────
+function saveCalc() {
+  const target = parseFloat(document.getElementById('inTarget').value)||0;
+  if (!target && !rev) { toast('Enter values first.', 'err'); return; }
+  const hist = JSON.parse(localStorage.getItem('cvip2_hist')||'[]');
+  hist.unshift({ date:new Date().toLocaleDateString('en-IN'), target, rev, ach:fmtN(achPct), monthly:mInc, weekly:wInc, grand:mInc+wInc });
+  if (hist.length > 25) hist.pop();
+  localStorage.setItem('cvip2_hist', JSON.stringify(hist));
+  loadHist();
+  toast('Calculation saved!', 'ok');
+}
+
+function loadHist() {
+  const hist = JSON.parse(localStorage.getItem('cvip2_hist')||'[]');
+  const tbody = document.getElementById('histBody');
+  const empty = document.getElementById('histEmpty');
+  if (!hist.length) { tbody.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display = 'none';
+  tbody.innerHTML = hist.map(h => `
+    <tr class="history-row">
+      <td>${h.date}</td>
+      <td>${inr(h.target)}</td>
+      <td>${inr(h.rev)}</td>
+      <td>${h.ach}%</td>
+      <td>${inr(h.monthly)}</td>
+      <td>${inr(h.weekly)}</td>
+      <td>${inr(h.grand)}</td>
+    </tr>`).join('');
+}
+
+function clearHist() {
+  localStorage.removeItem('cvip2_hist');
+  loadHist();
+  toast('History cleared.', 'info');
+}
+
+// ── EXPORT PDF ──────────────────────────────────────────────
+function exportPDF() {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+  const target = parseFloat(document.getElementById('inTarget').value)||0;
+  const grand = mInc + wInc;
+
+  doc.setFillColor(37,99,235);
+  doc.rect(0,0,210,42,'F');
+  doc.setTextColor(255,255,255);
+  doc.setFontSize(20); doc.setFont('helvetica','bold');
+  doc.text('CV Incentive Pro',14,18);
+  doc.setFontSize(10); doc.setFont('helvetica','normal');
+  doc.text('College Vidya — Incentive Calculation Report',14,28);
+  doc.text('Date: '+new Date().toLocaleDateString('en-IN'),14,36);
+
+  doc.setTextColor(30,41,59);
+  let y = 56;
+  const rows = [
+    ['Monthly Target', inr(target)],
+    ['Revenue Achieved', inr(rev)],
+    ['Achievement %', fmtN(achPct)+'%'],
+    ['Incentive Slab', document.getElementById('sumSlab').textContent],
+    ['Incentive %', document.getElementById('sumSlabPct').textContent],
+    ['Monthly Incentive', inr(mInc)],
+    ['Weekly Incentive', inr(wInc)],
+  ];
+  doc.setFontSize(14); doc.setFont('helvetica','bold');
+  doc.text('Incentive Summary',14,y); y+=10;
+  rows.forEach(([k,v]) => {
+    doc.setFontSize(11); doc.setFont('helvetica','normal'); doc.setTextColor(100,116,139);
+    doc.text(k+':',14,y);
+    doc.setFont('helvetica','bold'); doc.setTextColor(30,41,59);
+    doc.text(v,110,y); y+=9;
+  });
+  doc.setFillColor(37,99,235);
+  doc.roundedRect(14,y+4,182,20,5,5,'F');
+  doc.setTextColor(255,255,255); doc.setFontSize(13);
+  doc.text('Grand Total Incentive:',20,y+17);
+  doc.setFontSize(16); doc.setFont('helvetica','bold');
+  doc.text(inr(grand),145,y+17);
+
+  // Footer credit
+  doc.setFontSize(9); doc.setTextColor(148,163,184); doc.setFont('helvetica','normal');
+  doc.text('Crafted by HEMANT JHA · CV Incentive Pro · College Vidya',14,285);
+
+  doc.save('CV-Incentive-Report.pdf');
+  toast('PDF exported!', 'ok');
+}
+
+// ── EXPORT EXCEL ─────────────────────────────────────────────
+function exportExcel() {
+  const target = parseFloat(document.getElementById('inTarget').value)||0;
+  const ws = XLSX.utils.aoa_to_sheet([
+    ['CV Incentive Pro — College Vidya'],
+    ['Crafted by HEMANT JHA'],
+    ['Date', new Date().toLocaleDateString('en-IN')],
+    [],
+    ['Field','Value'],
+    ['Monthly Target', target],
+    ['Revenue Achieved', rev],
+    ['Achievement %', fmtN(achPct)+'%'],
+    ['Incentive Slab', document.getElementById('sumSlab').textContent],
+    ['Incentive %', document.getElementById('sumSlabPct').textContent],
+    ['Monthly Incentive', mInc],
+    ['Weekly Incentive', wInc],
+    ['Grand Total', mInc+wInc],
+  ]);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Incentive Report');
+  XLSX.writeFile(wb, 'CV-Incentive-Report.xlsx');
+  toast('Excel exported!', 'ok');
+}
+
+// ── COPY ─────────────────────────────────────────────────────
+function copySummary() {
+  const target = parseFloat(document.getElementById('inTarget').value)||0;
+  const text =
+`CV Incentive Pro — Calculation Summary
+Crafted by HEMANT JHA
+Date: ${new Date().toLocaleDateString('en-IN')}
+─────────────────────────────
+Monthly Target    : ${inr(target)}
+Revenue Achieved  : ${inr(rev)}
+Achievement %     : ${fmtN(achPct)}%
+Incentive Slab    : ${document.getElementById('sumSlab').textContent}
+Incentive %       : ${document.getElementById('sumSlabPct').textContent}
+Monthly Incentive : ${inr(mInc)}
+Weekly Incentive  : ${inr(wInc)}
+─────────────────────────────
+Grand Total       : ${inr(mInc+wInc)}`;
+  navigator.clipboard.writeText(text)
+    .then(() => toast('Summary copied!', 'ok'))
+    .catch(() => toast('Copy failed.', 'err'));
+}
+
+// ── RESET ─────────────────────────────────────────────────────
+function resetAll() {
+  document.getElementById('inTarget').value = '';
+  document.getElementById('inRevenue').value = '';
+  for (let i=1;i<=4;i++) {
+    document.getElementById('wk'+i).checked = false;
+    document.getElementById('wc'+i).classList.remove('on');
+  }
+  mInc=0; wInc=0; achPct=0; rev=0; slabPctVal=0; confettiDone=false;
+  calc(); calcWeekly();
+  toast('Calculator reset.','info');
+}
+</script>
+
+</body>
+</html>
